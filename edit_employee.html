@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Employee</title>
+    <link rel="icon" type="image/png" href="logo/accupay.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-toggle" id="toggleSidebar">
+            <i class="fa-solid fa-bars"></i> <span class="logo-text">ACCUPAY INC.</span>
+        </div>
+
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> <span class="menu-text">Dashboard</span></a></li>
+            <li><a href="manage_attendance.html"><i class="fa-solid fa-calendar-days"></i> <span class="menu-text">Manage Attendance</span></a></li>
+            <li><a href="manage_employees.html"><i class="fa-solid fa-users"></i> <span class="menu-text">Employee List</span></a></li>
+            <li><a href="manage_payroll.html"><i class="fa-solid fa-file-invoice-dollar"></i> <span class="menu-text">Manage Payroll</span></a></li>
+            <li><a href="manage_payslip.html"><i class="fa-solid fa-file-lines"></i> <span class="menu-text">Manage Payslip</span></a></li>
+            <li><a href="manage_leave_applications.html"><i class="fa-solid fa-calendar-check"></i> <span class="menu-text">Leave Requests</span></a></li>
+            <li><a href="manage_reports.html"><i class="fa-solid fa-chart-line"></i> <span class="menu-text">Reports</span></a></li>
+            <li><a href="user_accounts.html"><i class="fa-solid fa-users-gear"></i> <span class="menu-text">User Accounts</span></a></li>
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span class="menu-text">Settings</span></a></li>
+        </ul>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <img src="logo/accupay.png" alt="Logo" class="navbar-logo">
+            <h1>Edit Employee</h1>
+        </div>
+        <button class="logout-btn">Log Out</button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <section class="add-employee-form">
+            <h2>Employee Information</h2>
+            <form>
+                
+                <!-- Basic Info -->
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="employeeID">Employee ID</label>
+                    <input type="text" id="employeeID" name="employeeID" placeholder="EMP001" required>
+                </div>
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" name="department" placeholder="IT" required>
+                </div>
+                <div class="form-group">
+                    <label for="position">Position</label>
+                    <input type="text" id="position" name="position" placeholder="Developer" required>
+                </div>
+                <div class="form-group">
+                    <label for="dateHired">Date Hired</label>
+                    <input type="date" id="dateHired" name="dateHired" required>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="0912-345-6789" required>
+                </div>
+
+                <!-- Employment Info -->
+                <div class="form-group">
+                    <label for="employmentType">Employment Type</label>
+                    <select id="employmentType" name="employmentType" required>
+                        <option value="">Select</option>
+                        <option value="full-time">Full-time</option>
+                        <option value="part-time">Part-time</option>
+                        <option value="contract">Contract</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="baseSalary">Base Salary</label>
+                    <input type="number" id="baseSalary" name="baseSalary" placeholder="30000" required>
+                </div>
+
+                <!-- Address / Emergency Contact -->
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address" placeholder="123 Main St, City" required>
+                </div>
+                <div class="form-group">
+                    <label for="emergencyContact">Emergency Contact</label>
+                    <input type="text" id="emergencyContact" name="emergencyContact" placeholder="Jane Doe - 0912-345-6789" required>
+                </div>
+
+                <!-- Buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-theme">Save Changes</button>
+                    <button type="reset" class="btn-delete">Cancel</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- SIDEBAR TOGGLE SCRIPT -->
+    <script>
+        const toggleButton = document.getElementById('toggleSidebar');
+        const sidebar = document.getElementById('sidebar');
+        const navbar = document.querySelector('.navbar');
+        const mainContent = document.querySelector('.main-content');
+
+        toggleButton.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            if(sidebar.classList.contains('collapsed')){
+                navbar.style.left = '90px';
+                mainContent.style.marginLeft = '90px';
+            } else {
+                navbar.style.left = '230px';
+                mainContent.style.marginLeft = '230px';
+            }
+        });
+    </script>
+
+</body>
+</html>

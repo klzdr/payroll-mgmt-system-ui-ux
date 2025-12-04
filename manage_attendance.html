@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Attendance</title>
+    <link rel="icon" type="image/png" href="logo/accupay.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-toggle" id="toggleSidebar">
+            <i class="fa-solid fa-bars"></i> <span class="logo-text">ACCUPAY INC.</span>
+        </div>
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> <span class="menu-text">Dashboard</span></a></li>
+            <li class="active"><a href="manage_attendance.html"><i class="fa-solid fa-calendar-days"></i> <span class="menu-text">Manage Attendance</span></a></li>
+            <li><a href="manage_employees.html"><i class="fa-solid fa-users"></i> <span class="menu-text">Employee List</span></a></li>
+            <li><a href="manage_payroll.html"><i class="fa-solid fa-file-invoice-dollar"></i> <span class="menu-text">Manage Payroll</span></a></li>
+            <li><a href="manage_payslip.html"><i class="fa-solid fa-file-lines"></i> <span class="menu-text">Manage Payslip</span></a></li>
+            <li><a href="manage_leave_applications.html"><i class="fa-solid fa-calendar-check"></i> <span class="menu-text">Leave Requests</span></a></li>
+            <li><a href="manage_reports.html"><i class="fa-solid fa-chart-line"></i> <span class="menu-text">Reports</span></a></li>
+            <li><a href="user_accounts.html"><i class="fa-solid fa-users-gear"></i> <span class="menu-text">User Accounts</span></a></li>
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span class="menu-text">Settings</span></a></li>
+        </ul>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <img src="logo/accupay.png" alt="Logo" class="navbar-logo">
+            <h1>Manage Attendance</h1>
+        </div>
+        <button class="logout-btn"> Log Out</button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- QUICK ACTIONS -->
+        <section class="quick-actions">
+            <div class="table-header">
+                <div class="employee-count">Number of Employees: 4</div>
+                <a href="#" class="action-btn"><i class="fa-solid fa-plus"></i> Add Attendance</a>
+            </div>
+        </section>
+
+        <!-- ATTENDANCE TABLE -->
+        <section class="attendance-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>John Doe</td>
+                        <td>2025-11-20</td>
+                        <td>Present</td>
+                        <td>
+                            <button class="btn-theme btn-sm"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Jane Smith</td>
+                        <td>2025-11-20</td>
+                        <td>Absent</td>
+                        <td>
+                            <button class="btn-theme btn-sm"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Michael Johnson</td>
+                        <td>2025-11-20</td>
+                        <td>Present</td>
+                        <td>
+                            <button class="btn-theme btn-sm"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Emily Davis</td>
+                        <td>2025-11-20</td>
+                        <td>Present</td>
+                        <td>
+                            <button class="btn-theme btn-sm"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ADD ATTENDANCE FORM -->
+        <section class="add-attendance">
+            <div class="add-employee-form">
+                <h2><i class="fa-solid fa-calendar-plus"></i> Add Attendance</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="employeeName">Employee Name</label>
+                        <select id="employeeName">
+                            <option>John Doe</option>
+                            <option>Jane Smith</option>
+                            <option>Michael Johnson</option>
+                            <option>Emily Davis</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendanceDate">Date</label>
+                        <input type="date" id="attendanceDate" value="2025-11-20">
+                    </div>
+                    <div class="form-group">
+                        <label for="attendanceStatus">Status</label>
+                        <select id="attendanceStatus">
+                            <option>Present</option>
+                            <option>Absent</option>
+                            <option>On Leave</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-theme"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+                        <button type="reset" class="btn-delete"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SIDEBAR TOGGLE SCRIPT -->
+    <script>
+        const toggleButton = document.getElementById('toggleSidebar');
+        const sidebar = document.getElementById('sidebar');
+        const navbar = document.querySelector('.navbar');
+        const mainContent = document.querySelector('.main-content');
+
+        toggleButton.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            if(sidebar.classList.contains('collapsed')){
+                navbar.style.left = '90px';
+                mainContent.style.marginLeft = '90px';
+            } else {
+                navbar.style.left = '230px';
+                mainContent.style.marginLeft = '230px';
+            }
+        });
+    </script>
+
+</body>
+</html>

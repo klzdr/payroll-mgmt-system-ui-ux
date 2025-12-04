@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Accounts - Add Employee</title>
+    <link rel="icon" type="image/png" href="logo/accupay.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-toggle" id="toggleSidebar">
+            <i class="fa-solid fa-bars"></i> <span class="logo-text">ACCUPAY INC.</span>
+        </div>
+
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> <span class="menu-text">Dashboard</span></a></li>
+            <li><a href="manage_attendance.html"><i class="fa-solid fa-calendar-days"></i> <span class="menu-text">Manage Attendance</span></a></li>
+            <li><a href="manage_employees.html"><i class="fa-solid fa-users"></i> <span class="menu-text">Employee List</span></a></li>
+            <li><a href="manage_payroll.html"><i class="fa-solid fa-file-invoice-dollar"></i> <span class="menu-text">Manage Payroll</span></a></li>
+            <li><a href="manage_payslip.html"><i class="fa-solid fa-file-lines"></i> <span class="menu-text">Manage Payslip</span></a></li>
+            <li><a href="manage_leave_applications.html"><i class="fa-solid fa-calendar-check"></i> <span class="menu-text">Leave Requests</span></a></li>
+            <li><a href="manage_reports.html"><i class="fa-solid fa-chart-line"></i> <span class="menu-text">Reports</span></a></li>
+            <li class="active"><a href="user_accounts.html"><i class="fa-solid fa-users-gear"></i> <span class="menu-text">User Accounts</span></a></li>
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span class="menu-text">Settings</span></a></li>
+        </ul>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <img src="logo/accupay.png" alt="Logo" class="navbar-logo">
+            <h1>User Accounts - Add Employee</h1>
+        </div>
+        <button class="logout-btn">Log Out</button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <section class="add-employee-form">
+            <h2>Add New Employee</h2>
+            <form id="addEmployeeForm">
+
+                <!-- PERSONAL INFO -->
+                <section class="settings-section">
+                    <h3>Personal Information</h3>
+                    <div class="settings-row">
+                        <div class="settings-input small">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="employeeId">Employee ID</label>
+                            <input type="text" id="employeeId" required>
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone">
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob">
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="gender">Gender</label>
+                            <select id="gender">
+                                <option value="">Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-input">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" placeholder="Street, City, ZIP">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- JOB INFO -->
+                <section class="settings-section">
+                    <h3>Job Information</h3>
+                    <div class="settings-row">
+                        <div class="settings-input small">
+                            <label for="department">Department</label>
+                            <input type="text" id="department">
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="position">Position</label>
+                            <input type="text" id="position">
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="dateHired">Date Hired</label>
+                            <input type="date" id="dateHired">
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="employmentType">Employment Type</label>
+                            <select id="employmentType">
+                                <option value="">Select</option>
+                                <option value="full-time">Full-time</option>
+                                <option value="part-time">Part-time</option>
+                                <option value="contract">Contract</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SYSTEM / ACCOUNT INFO -->
+                <section class="settings-section">
+                    <h3>System / Account Info</h3>
+                    <div class="settings-row">
+                        <div class="settings-input small">
+                            <label for="role">Role</label>
+                            <select id="role">
+                                <option value="">Select</option>
+                                <option value="admin">Admin</option>
+                                <option value="employee">Employee</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="password">Password</label>
+                            <input type="password" id="password">
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="status">Status</label>
+                            <select id="status">
+                                <option value="">Select</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAYROLL INFO -->
+                <section class="settings-section">
+                    <h3>Payroll / Payslip Information</h3>
+                    <div class="settings-row">
+                        <div class="settings-input small">
+                            <label for="salaryType">Salary Type</label>
+                            <select id="salaryType">
+                                <option value="">Select</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="daily">Daily</option>
+                                <option value="hourly">Hourly</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="basicSalary">Basic Salary</label>
+                            <input type="number" id="basicSalary" min="0" step="0.01" placeholder="0.00">
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="allowances">Allowances</label>
+                            <input type="number" id="allowances" min="0" step="0.01" placeholder="0.00">
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="deductions">Deductions</label>
+                            <input type="number" id="deductions" min="0" step="0.01" placeholder="0.00">
+                        </div>
+
+                        <div class="settings-input small">
+                            <label for="taxRate">Tax Rate (%)</label>
+                            <input type="number" id="taxRate" min="0" max="100" step="0.01" placeholder="0">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FORM ACTIONS -->
+                <div class="settings-save">
+                    <button type="reset" class="btn-delete">Cancel</button>
+                    <button type="submit" class="btn-theme">Add Employee</button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <script>
+        const toggleButton = document.getElementById('toggleSidebar');
+        const sidebar = document.getElementById('sidebar');
+        const navbar = document.querySelector('.navbar');
+        const mainContent = document.querySelector('.main-content');
+
+        toggleButton.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            if(sidebar.classList.contains('collapsed')){
+                navbar.style.left = '90px';
+                mainContent.style.marginLeft = '90px';
+            } else {
+                navbar.style.left = '230px';
+                mainContent.style.marginLeft = '230px';
+            }
+        });
+
+        document.getElementById('addEmployeeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Employee added (UI only).');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

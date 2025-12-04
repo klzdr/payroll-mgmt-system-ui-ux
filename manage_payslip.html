@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Payslip</title>
+    <link rel="icon" type="image/png" href="logo/accupay.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-toggle" id="toggleSidebar">
+            <i class="fa-solid fa-bars"></i> <span class="logo-text">ACCUPAY INC.</span>
+        </div>
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> <span class="menu-text">Dashboard</span></a></li>
+            <li><a href="manage_attendance.html"><i class="fa-solid fa-calendar-days"></i> <span class="menu-text">Manage Attendance</span></a></li>
+            <li><a href="manage_employees.html"><i class="fa-solid fa-users"></i> <span class="menu-text">Employee List</span></a></li>
+            <li><a href="manage_payroll.html"><i class="fa-solid fa-file-invoice-dollar"></i> <span class="menu-text">Manage Payroll</span></a></li>
+            <li class="active"><a href="manage_payslip.html"><i class="fa-solid fa-file-lines"></i> <span class="menu-text">Manage Payslip</span></a></li>
+            <li><a href="manage_leave_applications.html"><i class="fa-solid fa-calendar-check"></i> <span class="menu-text">Leave Requests</span></a></li>
+            <li><a href="manage_reports.html"><i class="fa-solid fa-chart-line"></i> <span class="menu-text">Reports</span></a></li>
+            <li><a href="user_accounts.html"><i class="fa-solid fa-users-gear"></i> <span class="menu-text">User Accounts</span></a></li>
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span class="menu-text">Settings</span></a></li>
+        </ul>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <img src="logo/accupay.png" alt="Logo" class="navbar-logo">
+            <h1>Manage Payslip</h1>
+        </div>
+        <button class="logout-btn">Log Out</button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <section class="employee-list">
+            <div class="table-header">
+                <div class="employee-count">Total Employees: 4</div>
+                <a href="#" class="action-btn"><i class="fa-solid fa-file-lines"></i> View Payslip</a>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee Name</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Salary</th>
+                        <th>Payslip Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>John Doe</td>
+                        <td>HR</td>
+                        <td>Manager</td>
+                        <td>$3000</td>
+                        <td>2025-11-15</td>
+                        <td>
+                            <a href="#" class="action-btn btn-theme"><i class="fa-solid fa-eye"></i> View</a>
+                            <a href="#" class="action-btn btn-delete"><i class="fa-solid fa-trash"></i> Delete</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Jane Smith</td>
+                        <td>Finance</td>
+                        <td>Accountant</td>
+                        <td>$2500</td>
+                        <td>2025-11-15</td>
+                        <td>
+                            <a href="#" class="action-btn btn-theme"><i class="fa-solid fa-eye"></i> View</a>
+                            <a href="#" class="action-btn btn-delete"><i class="fa-solid fa-trash"></i> Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        const toggleButton = document.getElementById('toggleSidebar');
+        const sidebar = document.getElementById('sidebar');
+        const navbar = document.querySelector('.navbar');
+        const mainContent = document.querySelector('.main-content');
+
+        toggleButton.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            if(sidebar.classList.contains('collapsed')){
+                navbar.style.left = '90px';
+                mainContent.style.marginLeft = '90px';
+            } else {
+                navbar.style.left = '230px';
+                mainContent.style.marginLeft = '230px';
+            }
+        });
+    </script>
+
+</body>
+</html>
